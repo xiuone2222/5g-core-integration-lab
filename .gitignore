@@ -1,0 +1,7 @@
+/.env
+*.log
+*.pcap
+*.pcapng
+*.local.json
+**/__pycache__/
+
