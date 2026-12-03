@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-12-03T09:10:56Z",
+  "upstream_manifest_revision": "da68435950ae1a761e5d812aace5b6281b855da2",
+  "images": [
+    "ghcr.io/herlesupreeth/docker_open5gs@sha256:7c92cd60d40a3e41a2d6e211f297010851b60310a2237eb91d2501395c797766",
+    "ghcr.io/herlesupreeth/docker_ueransim@sha256:cb0ccd058a5a4f11ba0d1721c848c7406a815c3fa68ff3416f324776f359f2b6",
+    "mongo@sha256:8b6d8f5bbedb25cb73517b65cf99f13aeb75ad5b157a56c479287a840bbad3ac",
+    "busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec"
+  ],
+  "gnb_ngap_setup": "passed",
+  "ue_registration": "passed",
+  "pdu_session": "passed",
+  "ue_interface": "uesimtun0",
+  "ue_address": "192.168.100.3",
+  "internal_service_http": "open5gs-user-plane-ok",
+  "ue_ethernet_negative_control": "passed"
+}

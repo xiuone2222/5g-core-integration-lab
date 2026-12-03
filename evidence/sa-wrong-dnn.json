@@ -1,0 +1,8 @@
+{
+  "checked_utc": "2026-12-03T09:10:56Z",
+  "invalid_dnn": "wrong-lab-dnn",
+  "rejection": "[2026-12-03 09:10:19.848] [nas] [error] MM status received with cause [DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED]\r",
+  "restored_dnn": "internet",
+  "restored_http": "passed",
+  "restored_run_utc": "2026-12-03T09:10:56Z"
+}

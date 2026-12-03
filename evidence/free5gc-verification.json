@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-03T10:20:49Z",
+  "compose_revision": "887b9a139643715190cc481df0654e84256ecbe7",
+  "gtp5g": "v0.9.5",
+  "ngap": "passed",
+  "registration": "passed",
+  "pdu_session": "passed",
+  "interface": "uesimtun0",
+  "ue_ip": "10.60.0.2",
+  "http_response": "free5gc-user-plane-ok",
+  "ethernet_control": "passed"
+}

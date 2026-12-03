@@ -1,8 +1,8 @@
 # Cloud-Native 5G Core Integration Lab
 
-A reproducible starting point for integrating Open5GS with a simulated base station and user device using UERANSIM. The lab is planned for an isolated Linux environment with a simulated subscriber and no operational telecom network.
+A Linux integration lab that connects Open5GS to a simulated base station and user device using UERANSIM. The lab uses an isolated Docker network and a synthetic subscriber.
 
-The upstream revision is pinned and its three Docker Compose manifests passed static validation. A deployed 5G core, UE registration, PDU session establishment, and user-plane traffic are awaiting runtime validation.
+The upstream revision is pinned and its three Docker Compose manifests passed static validation. On Ubuntu, the simulated base station completed NGAP setup, the simulated UE registered and established a PDU session, and an HTTP request through its tunnel reached a service on a separate internal data network. The request failed when bound to the UE's Ethernet interface. [Runtime acceptance record](evidence/sa-verification.json)
 
 [中文说明](docs/README.zh-CN.md) · [Linux runbook](docs/runbook.md) · [Acceptance tests](docs/test-matrix.md) · [Actual preflight report](evidence/preflight.json)
 
@@ -30,14 +30,11 @@ git -C ../docker-open5gs checkout da68435950ae1a761e5d812aace5b6281b855da2
 python scripts/preflight.py --upstream ../docker-open5gs
 ```
 
-## Next milestones
+## Related exercises
 
-- Deploy the SA core and UERANSIM in an isolated Linux lab.
-- Record gNB attachment, UE registration and session creation.
-- Verify traffic from the UE interface reaches a lab-local service. Save redacted logs and capture details.
-- Compare the same baseline with free5GC, then evaluate the K3s/Helm deployment. DevStack is a separate infrastructure extension.
+- [free5GC comparison](docs/free5gc.md) verifies the same NGAP, registration, PDU session and HTTP milestones on the same Ubuntu lab host.
+- [K3s and GitOps](https://github.com/xiuone2222-coder/ip-network-observability-lab) cover deploy, upgrade, rollback, and Git synchronization of a standalone demo workload.
 
 ## Upstream
 
 [Open5GS](https://open5gs.org/open5gs/docs/guide/01-quickstart/) provides the core network functions. [UERANSIM](https://github.com/aligungr/UERANSIM/wiki/Configuration) provides the simulated access side. [docker_open5gs](https://github.com/herlesupreeth/docker_open5gs) provides the Compose files and is used at the revision in [UPSTREAM_REVISION](UPSTREAM_REVISION).
-

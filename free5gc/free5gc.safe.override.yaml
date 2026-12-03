@@ -1,0 +1,59 @@
+services:
+  db:
+    container_name: integration-free5gc-db
+  free5gc-upf:
+    container_name: integration-free5gc-upf
+    sysctls:
+      net.ipv4.ip_forward: '1'
+    networks:
+      lab_data:
+        ipv4_address: 172.30.78.10
+  free5gc-nrf:
+    container_name: integration-free5gc-nrf
+  free5gc-amf:
+    container_name: integration-free5gc-amf
+  free5gc-ausf:
+    container_name: integration-free5gc-ausf
+  free5gc-nssf:
+    container_name: integration-free5gc-nssf
+  free5gc-pcf:
+    container_name: integration-free5gc-pcf
+  free5gc-smf:
+    container_name: integration-free5gc-smf
+  free5gc-udm:
+    container_name: integration-free5gc-udm
+  free5gc-udr:
+    container_name: integration-free5gc-udr
+  free5gc-chf:
+    container_name: integration-free5gc-chf
+  free5gc-webui:
+    container_name: integration-free5gc-webui
+    ports: !reset []
+  ueransim:
+    container_name: integration-free5gc-ran
+  sample:
+    container_name: integration-free5gc-sample
+    image: busybox:1.37.0
+    cap_add: [NET_ADMIN]
+    command:
+      - sh
+      - -ec
+      - |
+        ip route replace 10.60.0.0/16 via 172.30.78.10
+        ip route replace 10.61.0.0/16 via 172.30.78.10
+        mkdir -p /www
+        printf '%s\n' free5gc-user-plane-ok >/www/index.html
+        exec httpd -f -p 8080 -h /www
+    networks:
+      lab_data:
+        ipv4_address: 172.30.78.20
+networks:
+  privnet:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.name: br-integ-free5g
+  lab_data:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.78.0/24

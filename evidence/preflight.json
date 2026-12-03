@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-12-02T12:59:49.879782+00:00",
+  "upstream_commit": "da68435950ae1a761e5d812aace5b6281b855da2",
+  "compose_version": "Docker Compose version v5.3.0",
+  "checks": [
+    {
+      "manifest": "sa-deploy.yaml",
+      "check": "compose config --quiet",
+      "result": "pass"
+    },
+    {
+      "manifest": "nr-gnb.yaml",
+      "check": "compose config --quiet",
+      "result": "pass"
+    },
+    {
+      "manifest": "nr-ue.yaml",
+      "check": "compose config --quiet",
+      "result": "pass"
+    }
+  ],
+  "deployment_started": false
+}
