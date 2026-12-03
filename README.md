@@ -2,21 +2,20 @@
 
 **简体中文** · [English](README.en.md)
 
-在隔离的 Ubuntu 实验环境里，用 UERANSIM 模拟基站（gNB）和终端（UE），分别接入 Open5GS 和 free5GC。验收覆盖基站接入、终端注册、PDU 会话和用户面 HTTP 连通性。
+在隔离的 Ubuntu 实验环境里，用 UERANSIM 模拟基站（gNB）和终端（UE），分别接入 Open5GS 和 free5GC。验收从接入信令一直覆盖到终端经用户面访问内部 HTTP 服务。
 
-[实拍图库 · 4 张](evidence/live-screens.md) · [实验与验收](#实验与验收) · [快速复现](#快速复现) · [配套网络运维实验](https://github.com/xiuone2222-coder/ip-network-observability-lab)
-
-[![free5GC 实拍，模拟终端状态为 CONNECTED](evidence/screenshots/live/05-free5gc-connected-ue-live.png)](evidence/live-screens.md#registration)
+[架构](#实验架构) · [Open5GS 验收](#open5gs-验收) · [free5GC 对照](#free5gc-对照实验) · [快速复现](#快速复现)
 
 ## 实验与验收
 
-| 实验 | 实测结果 | 证据 |
+| 验收点 | Open5GS | free5GC |
 | --- | --- | --- |
-| Open5GS 端到端接入 | gNB 完成 NGAP 接入，UE 注册并建立 PDU 会话。绑定 `uesimtun0` 的 HTTP 请求到达独立内部网络中的测试服务。绑定普通网口的对照请求失败。 | [运行记录](evidence/sa-verification.json) |
-| Open5GS 故障与恢复 | 将 DNN（数据网络名称）改为未订阅的名称后，核心网返回 `DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED`。恢复 `internet` 后，HTTP 连通性恢复。 | [故障与恢复记录](evidence/sa-wrong-dnn.json) |
-| free5GC 对照实验 | 在同一台 Ubuntu 实验机验证 NGAP、UE 注册、PDU 会话和用户面 HTTP。Web Console 显示模拟终端为 `CONNECTED`，SMF 页面可查看会话地址。 | [复现说明](docs/free5gc.md) · [运行记录](evidence/free5gc-verification.json) · [SMF 实拍](evidence/screenshots/live/19-free5gc-smf-address-live.png) |
+| 基站与终端接入 | gNB 完成 NGAP 接入，模拟 UE 注册成功 | gNB 完成 NGAP 接入，模拟 UE 注册成功 |
+| PDU 会话 | 会话建立并生成终端隧道 `uesimtun0` | 会话建立，Web Console 显示 UE 为 `CONNECTED`，SMF 页面显示 PDU 地址 |
+| 用户面 | 绑定 `uesimtun0` 的 HTTP 请求返回 `open5gs-user-plane-ok` | 绑定终端隧道的 HTTP 请求返回 `free5gc-user-plane-ok` |
+| 对照验证 | 绑定普通网口的同一请求失败。错误 DNN 被拒绝，恢复 `internet` 后访问恢复 | 绑定普通网口的同一请求失败 |
 
-## 架构
+## 实验架构
 
 ```mermaid
 flowchart LR
@@ -28,9 +27,33 @@ flowchart LR
   U -->|"独立内部数据网络"| T["测试 HTTP 服务"]
 ```
 
+测试服务只接入 UPF 所在的内部数据网络。用户面验收采用同一个 URL、同一台模拟终端和两种出口接口，分别从终端隧道与普通网口发起请求。这样可以确认成功的 HTTP 请求走的是实验中的 PDU 会话路径。
+
+## Open5GS 验收
+
+**部署和测试。** 固定上游 Compose 版本，先预检核心网、gNB 和 UE 的三份配置，再按顺序启动。注册成功后检查 `uesimtun0`，并确认通过该接口访问内部 HTTP 服务时返回 `open5gs-user-plane-ok`。本轮记录的终端隧道地址是 `192.168.100.3`。
+
+**鉴权排查。** 模拟终端配置使用 `opType: 'OP'`，而 `open5gs-dbctl add_ue_with_apn` 的第三个参数表示 OPc。将实验值存入正确的 OP 字段后，Open5GS 派生 OPc，终端注册和 PDU 会话均通过。
+
+**故障注入。** 把终端的 DNN 改为未订阅的名称，终端收到 `DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED`。将 DNN 改回 `internet` 后，PDU 会话与用户面 HTTP 均恢复。这个测试验证了终端注册成功以后，数据会话仍会受订阅配置约束。
+
+## free5GC 对照实验
+
+在同一 Ubuntu 实验机使用 free5GC v4.2.3 镜像和 GTP5G v0.9.5，复测基站接入、终端注册、PDU 会话以及用户面 HTTP。Web Console 中能直接看到模拟终端的连接状态、测试订阅用户和 AMF / SMF 的会话字段。
+
+| 模拟终端已经连接 | 合成订阅用户 |
+| --- | --- |
+| ![free5GC Web Console 显示模拟终端为 CONNECTED](evidence/screenshots/live/05-free5gc-connected-ue-live.png) | ![free5GC Web Console 显示配置完成的合成实验订阅用户](evidence/screenshots/live/06-free5gc-subscribers-live.png) |
+
+| AMF 注册与会话状态 | SMF 会话地址 |
+| --- | --- |
+| ![AMF 信息中显示终端连接、DNN 和会话编号](evidence/screenshots/live/15-free5gc-pdu-session-live.png) | ![SMF 信息中显示 PDU 地址和会话编号](evidence/screenshots/live/19-free5gc-smf-address-live.png) |
+
+**UPF 启动排查。** 首次启动时，Linux 无法提供 GTP5G 哈希表申请的连续内存页。单终端实验将桶数限制为模块默认的 1,024 并重建模块。UPF 正常启动后，重启实验 SMF，清除了此前没有解析成功的 UPF 地址，随后 PFCP 关联建立成功，用户面 HTTP 验收通过。
+
 ## 快速复现
 
-先使用 Git、Python 3.10+ 和 Docker Compose CLI 检查固定版本的三份 Compose 文件。以下命令在本仓库根目录运行。预检只读取与校验配置。
+在本仓库根目录运行以下命令，检查固定版本的三份 Compose 文件。需要 Git、Python 3.10+ 和 Docker Compose CLI。
 
 ```sh
 git clone https://github.com/herlesupreeth/docker_open5gs.git ../docker-open5gs
@@ -38,6 +61,16 @@ git -C ../docker-open5gs checkout da68435950ae1a761e5d812aace5b6281b855da2
 python scripts/preflight.py --upstream ../docker-open5gs
 ```
 
-完整运行需要 Ubuntu 或其他符合上游要求的独立 Linux 实验环境。依次启动核心网、模拟基站、模拟终端，再检查会话与 HTTP 流量。[Linux 运行手册](docs/runbook.zh-CN.md) · [验收矩阵](docs/test-matrix.md) · [Compose 预检记录](evidence/preflight.json)
+在独立 Linux 实验环境中配置合成测试订阅用户，使其身份标识、DNN 和鉴权字段与终端配置匹配。从固定版本的上游目录按顺序启动服务。
 
-上游项目提供核心网实现、无线接入模拟器和 Compose 部署文件。[Open5GS](https://open5gs.org/open5gs/docs/guide/01-quickstart/) · [UERANSIM](https://github.com/aligungr/UERANSIM/wiki/Configuration) · [docker_open5gs](https://github.com/herlesupreeth/docker_open5gs) · [固定部署版本](UPSTREAM_REVISION)
+```sh
+cd ../docker-open5gs
+docker compose -f sa-deploy.yaml up -d
+docker compose -f nr-gnb.yaml up -d
+docker compose -f nr-ue.yaml up -d
+docker compose -f nr-ue.yaml logs --tail=80 nr_ue
+```
+
+日志应出现注册和 PDU 会话成功。接入后检查终端隧道，并从该接口向实验内部测试服务发起 HTTP 请求。复现 free5GC 时还需确认 GTP5G 模块与运行中的 Ubuntu 内核匹配。
+
+[验收记录](evidence/) · [完整实拍图库](evidence/live-screens.md) · [Open5GS 中文运行手册](docs/runbook.zh-CN.md) · [free5GC 部署说明](docs/free5gc.md) · [配套网络运维实验](https://github.com/xiuone2222-coder/ip-network-observability-lab)
