@@ -4,7 +4,9 @@ A Linux integration lab that connects Open5GS to a simulated base station and us
 
 The upstream revision is pinned and its three Docker Compose manifests passed static validation. On Ubuntu, the simulated base station completed NGAP setup, the simulated UE registered and established a PDU session, and an HTTP request through its tunnel reached a service on a separate internal data network. The request failed when bound to the UE's Ethernet interface. [Runtime acceptance record](evidence/sa-verification.json)
 
-[中文说明](docs/README.zh-CN.md) · [Linux runbook](docs/runbook.md) · [Acceptance tests](docs/test-matrix.md) · [Actual preflight report](evidence/preflight.json)
+[中文说明](docs/README.zh-CN.md) · [Live free5GC screenshots](evidence/live-screens.md) · [Linux runbook](docs/runbook.md) · [Acceptance tests](docs/test-matrix.md) · [Actual preflight report](evidence/preflight.json)
+
+[![The live free5GC Web Console showing the simulated UE connected](evidence/screenshots/live/05-free5gc-connected-ue-live.png)](evidence/live-screens.md)
 
 ## Architecture
 
