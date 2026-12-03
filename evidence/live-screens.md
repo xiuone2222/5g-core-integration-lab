@@ -1,8 +1,19 @@
-# 实拍界面
+# 实拍图库 / Live screenshots
 
-截图来自运行中的实验服务。
+[中文首页](../README.md) · [English README](../README.en.md) · [全部 PNG / All PNGs](screenshots/live/)
 
-- [free5GC 终端连接](screenshots/live/05-free5gc-connected-ue-live.png) · UERANSIM 模拟终端在控制台显示 CONNECTED
-- [free5GC 实验订阅用户](screenshots/live/06-free5gc-subscribers-live.png) · 已配置的合成实验用户与测试 PLMN
-- [free5GC AMF 终端详情](screenshots/live/15-free5gc-pdu-session-live.png) · 当前控制面连接、DNN 和 PDU 会话编号
-- [free5GC SMF 会话地址](screenshots/live/19-free5gc-smf-address-live.png) · 控制台中实际出现的 PDU 地址和会话编号
+来自 free5GC Web Console 的运行画面。点击图片查看原图。 / Captured in the running free5GC Web Console. Select an image to open it at full size.
+
+[终端注册 / Registration](#registration) · [会话详情 / Session details](#session-details)
+
+## Registration
+
+| 模拟终端连接 / Simulated UE connection | 实验订阅用户 / Lab subscriber |
+| --- | --- |
+| [![UERANSIM 模拟终端为 CONNECTED / The UERANSIM UE is CONNECTED](screenshots/live/05-free5gc-connected-ue-live.png)](screenshots/live/05-free5gc-connected-ue-live.png) | [![合成测试订阅用户与 PLMN / Synthetic subscriber and lab PLMN](screenshots/live/06-free5gc-subscribers-live.png)](screenshots/live/06-free5gc-subscribers-live.png) |
+
+## Session details
+
+| AMF 终端详情 / AMF UE details | SMF 会话地址 / SMF session address |
+| --- | --- |
+| [![AMF 中的控制面连接状态、DNN 和会话编号 / AMF connection state, DNN, and PDU session ID](screenshots/live/15-free5gc-pdu-session-live.png)](screenshots/live/15-free5gc-pdu-session-live.png) | [![SMF 控制台中的 PDU 地址与会话编号 / PDU address and session ID in the SMF view](screenshots/live/19-free5gc-smf-address-live.png)](screenshots/live/19-free5gc-smf-address-live.png) |

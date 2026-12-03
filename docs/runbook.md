@@ -1,11 +1,13 @@
 # Linux SA Lab Runbook
 
+[简体中文](runbook.zh-CN.md) · **English** · [Project overview](../README.en.md)
+
 ## Prepare
 
 Use a dedicated Linux lab host running the Docker engine and Compose, with an isolated lab network. Check upstream's host requirements, image preparation, and network setup at the pinned revision.
 
 1. Clone the upstream repository at the revision in [UPSTREAM_REVISION](../UPSTREAM_REVISION).
-2. Run [preflight](../README.md#validate-the-pinned-manifests) to validate the three Compose files.
+2. Run [preflight](../README.en.md#quick-start) to validate the three Compose files.
 3. Build the matching Open5GS and UERANSIM images or use the upstream images. Record the image digests used for the run, especially if using upstream moving tags.
 4. Configure a test subscriber in the isolated lab. Confirm the test identity and data network name (DNN) match the UE file. Confirm the gNB and AMF use matching lab network settings and the intended PLMN.
 
