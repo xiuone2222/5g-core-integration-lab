@@ -37,6 +37,18 @@ flowchart LR
 
 **故障注入。** 把终端的 DNN 改为未订阅的名称，终端收到 `DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED`。将 DNN 改回 `internet` 后，PDU 会话与用户面 HTTP 均恢复。这个测试验证了终端注册成功以后，数据会话仍会受订阅配置约束。
 
+补拍时在独立 Ubuntu 实验机重新启动 Open5GS 和 UERANSIM，重新通过 NGAP 接入、终端注册、PDU 会话及用户面 HTTP 验收。Prometheus 确认 AMF、SMF、UPF 三个采集目标均为 `UP`，Grafana 实测显示 1 个已注册终端、1 个 SMF 活跃 PDU 会话和 1 个 UPF 活跃会话。[补拍运行记录](evidence/open5gs-live-capture-verification.json)
+
+| Open5GS 管理台 | Prometheus 采集状态 |
+| --- | --- |
+| ![Open5GS WebUI 显示本轮使用的合成实验订阅用户](evidence/screenshots/live/20-open5gs-lab-subscriber-live.png) | ![Prometheus 显示 AMF、SMF 与 UPF 三个目标均为 UP](evidence/screenshots/live/21-open5gs-prometheus-targets-live.png) |
+
+| Grafana 会话监控 | 用户面 HTTP 验证 |
+| --- | --- |
+| ![Grafana 实测显示一个已注册终端、一个 SMF 会话和一个 UPF 会话](evidence/screenshots/live/22-open5gs-grafana-session-monitor-live.png) | ![浏览器显示经 UE 隧道访问实验内部服务得到 HTTP 200](evidence/screenshots/live/23-open5gs-user-plane-http-live.png) |
+
+右图是实验内部服务返回的 HTTP 验证页。浏览器的请求由 `uesimtun0` 发往该服务，页面显示的是服务实际观察到的 UPF 数据侧源地址 `172.30.77.10`。绑定普通网口的同一测试请求未能访问服务。
+
 ## free5GC 对照实验
 
 在同一 Ubuntu 实验机使用 free5GC v4.2.3 镜像和 GTP5G v0.9.5，复测基站接入、终端注册、PDU 会话以及用户面 HTTP。Web Console 中能直接看到模拟终端的连接状态、测试订阅用户和 AMF / SMF 的会话字段。

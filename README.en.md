@@ -37,6 +37,18 @@ The test service is attached only to the internal data network used by the UPF. 
 
 **Failure injection.** An unsubscribed DNN returned `DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED`. Restoring `internet` recovered the PDU session and user-plane HTTP. The exercise verifies that a registered UE's data session still depends on the subscriber's network configuration.
 
+Open5GS and UERANSIM were started again in a separate Ubuntu lab for these screenshots. NGAP setup, UE registration, a PDU session, and user-plane HTTP all passed. Prometheus reported the AMF, SMF, and UPF targets as `UP`. Grafana observed one registered UE, one active SMF PDU session, and one active UPF session. [Capture-run verification](evidence/open5gs-live-capture-verification.json)
+
+| Open5GS WebUI | Prometheus scrape status |
+| --- | --- |
+| ![The Open5GS WebUI shows the synthetic lab subscriber](evidence/screenshots/live/20-open5gs-lab-subscriber-live.png) | ![Prometheus shows the AMF, SMF, and UPF targets all UP](evidence/screenshots/live/21-open5gs-prometheus-targets-live.png) |
+
+| Grafana session metrics | User-plane HTTP verification |
+| --- | --- |
+| ![Grafana shows one registered UE, one SMF session, and one UPF session](evidence/screenshots/live/22-open5gs-grafana-session-monitor-live.png) | ![The browser receives HTTP 200 from the internal service over the UE tunnel](evidence/screenshots/live/23-open5gs-user-plane-http-live.png) |
+
+The HTTP panel shows the actual response from the internal test service. The browser request was forwarded through `uesimtun0`, and the service observed the UPF data-side source address `172.30.77.10`. The same test request failed when bound to the UE's ordinary Ethernet interface.
+
 ## free5GC comparison
 
 The same Ubuntu host ran free5GC v4.2.3 images and GTP5G v0.9.5 and repeated the NGAP, registration, session, and HTTP checks. The Web Console shows the running UE, the synthetic subscriber, and the AMF and SMF session fields.
